@@ -3,10 +3,25 @@ local function augroup(name)
   return vim.api.nvim_create_augroup("dotfile_" .. name, { clear = true })
 end
 
--- Reload files changed outside Neovim after focus/terminal changes.
-vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
+-- Reload files changed outside Neovim (for example by an AI agent) after
+-- focus/terminal changes and while idle, so edits show up without a manual :e.
+vim.opt.autoread = true
+vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave", "BufEnter", "CursorHold" }, {
   group = augroup("checktime"),
-  command = "checktime",
+  callback = function()
+    -- checktime errors in the command-line window and while a command is pending.
+    if vim.fn.mode() ~= "c" and vim.fn.getcmdwintype() == "" then
+      vim.cmd("checktime")
+    end
+  end,
+})
+
+-- Tell the user when a buffer was replaced from disk, so agent edits are not silent.
+vim.api.nvim_create_autocmd("FileChangedShellPost", {
+  group = augroup("reload_notice"),
+  callback = function(args)
+    vim.notify("Reloaded from disk: " .. vim.fn.fnamemodify(args.file, ":~:."), vim.log.levels.INFO)
+  end,
 })
 
 -- Briefly highlight yanked text for feedback.
