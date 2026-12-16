@@ -1,49 +1,94 @@
 # Tux Dotfile
 
-The new repository for store my dotfile.
+Personal dotfiles, stored in git and linked into `$HOME` by `install.sh`.
 
-- Using git for store my dotfile
+## Contents
 
-## STATUS
+| Path | Linked to | Notes |
+| --- | --- | --- |
+| `zshrc`, `p10k.zsh` | `~/.zshrc`, `~/.p10k.zsh` | oh-my-zsh with powerlevel10k |
+| `tmux.conf` | `~/.tmux.conf` | Prefix is `C-a`. Plugins come from tpm |
+| `config/nvim` | `~/.config/nvim` | Neovim (lazy.nvim). `NVIM_CONFIG_SOURCE` picks another config dir |
+| `config/kitty` | `~/.config/kitty` | kitty terminal |
+| `config/jesseduffield/lazygit` | `~/.config/jesseduffield/lazygit` | lazygit |
+| `tool-versions` | `~/.tool-versions` | asdf global versions |
+| `vimrc`, `Xresources` | `~/.vimrc`, `~/.Xresources` | Legacy |
 
-INPROGRESS: To migrate to link file (deprecated for bare repos)
-TODO: installation script for fresh installation
+## Prerequisites
 
-## Prerequisite
+`./install.sh prereq` installs these with the system package manager
+(Homebrew on macOS, apt, dnf, pacman or apk on Linux):
 
-- **DEPRECATED:** [vim-plug](https://github.com/junegunn/vim-plug) for vim
-- **NOTE:** [NvChad](https://nvchad.com/) for neovim
-- [tpm](https://github.com/tmux-plugins/tpm) for tmux
+- git, zsh, tmux
+- neovim, ripgrep, fd
+- fzf, lazygit
+- kubectl, kubectx
+- asdf
 
+On macOS, install [Homebrew](https://brew.sh) first. The script stops with a
+message if `brew` is missing. On Linux, packages that your distribution does
+not ship (for example lazygit on apt) are skipped with a warning. Install them
+by hand.
 
 ## Installation
 
-- Make sure, you already no have conflict files
-- Clone this repository with command
-
 ```bash
-# clone repository
 git clone https://github.com/be99inner/dotfile.git ~/workspace/github.com/be99inner/dotfile
-
-# link your config to $HOME/<file>
+cd ~/workspace/github.com/be99inner/dotfile
+./install.sh all
 ```
 
-Then link configuration file to target.
+`./install.sh` with no argument prints usage. Run a single part with:
 
-_This command may be make some file on your repo is in stages of modified or
-delete. You need to re add file of you repo_
+| Command | Does |
+| --- | --- |
+| `all` | Runs everything below |
+| `prereq` | Installs the prerequisite tools |
+| `zsh` | oh-my-zsh, powerlevel10k, custom plugins, links zsh config |
+| `tmux` | tpm, links tmux config, installs tmux plugins |
+| `nvim` | Links Neovim config |
+| `kitty` | Links kitty config |
+| `lazygit` | Links lazygit config |
+| `asdf` | Links `~/.tool-versions` |
+| `tofuenv` | Installs tofuenv (OpenTofu version manager) |
+| `legacy` | Links `.vimrc` and `.Xresources` |
 
-## Configuration
-
-Additional Configuration.
-
-## References
-
-- Another way to manage dot file with bare style. [Atlassian Docs](https://www.atlassian.com/git/tutorials/dotfiles)
+An existing file or directory at a target is moved to
+`<target>_back_<YYYYmmddHHMMSS>` before linking. Set `BACKUP_SUFFIX` to change
+the suffix. A target that already links to this repo is left alone.
 
 ## ZSH
 
-I use zsh for my usage.
+Uses oh-my-zsh with the `powerlevel10k` theme. The installer clones these
+custom plugins into `~/.oh-my-zsh/custom`:
 
-**NOTE**: on oh-my-zsh when you add new plugin on your configuration.
-You need to remove `.zcompdump*` on your home directory.
+- `zsh-autosuggestions`
+- `fast-syntax-highlighting`
+- `zsh-completions`
+- `autoupdate`
+
+**Note:** when you add a plugin to `zshrc`, remove `~/.zcompdump*` so oh-my-zsh
+rebuilds its completion cache.
+
+## tmux
+
+The prefix is `C-a`. Press `C-a C-a` to send a literal `C-a` to a nested
+session. Plugins are listed in `tmux.conf` and managed by
+[tpm](https://github.com/tmux-plugins/tpm): `prefix + I` installs, `prefix + U`
+updates, and `prefix + alt + u` removes plugins that are no longer listed.
+
+## OpenTofu
+
+[tofuenv](https://github.com/tofuutils/tofuenv) manages OpenTofu versions.
+
+```bash
+./install.sh tofuenv
+tofuenv install latest
+tofuenv use latest
+```
+
+The `tf*` aliases and the oh-my-zsh `terraform` plugin still call `terraform`.
+
+## References
+
+- Another way to manage dotfiles, with a bare repo: [Atlassian Docs](https://www.atlassian.com/git/tutorials/dotfiles)
