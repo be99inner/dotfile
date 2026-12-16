@@ -35,6 +35,9 @@ fi
 # kubectl krew plugins path
 export PATH="$PATH:${KREW_ROOT:-$HOME/.krew}/bin"
 
+# tofuenv (Linux git-clone install; brew puts it on PATH already)
+export PATH="$PATH:$HOME/.tofuenv/bin"
+
 # Add user binary path for user space
 export PATH="$PATH:$HOME/bin:$HOME/.bin:$HOME/.local/bin"
 

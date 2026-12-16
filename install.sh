@@ -148,13 +148,37 @@ install_legacy_files() {
   link_path "$DOTFILES_DIR/Xresources" "$HOME/.Xresources"
 }
 
+install_tofuenv() {
+  log "Installing tofuenv"
+  if [ "$(uname -s)" = "Darwin" ]; then
+    ensure_pkg tofuenv tofuenv
+  else
+    # shortcut: clone only, PATH is set in zshrc via ~/.tofuenv/bin
+    ensure_pkg git git
+    [ -d "$HOME/.tofuenv" ] || clone_repo "https://github.com/tofuutils/tofuenv.git" "$HOME/.tofuenv"
+  fi
+}
+
+install_prereqs() {
+  log "Installing prerequisites"
+  # "cmd:package": cmd is checked on PATH, package is the brew/apt/dnf/pacman/apk name
+  local item
+  for item in git:git zsh:zsh tmux:tmux nvim:neovim fzf:fzf rg:ripgrep fd:fd \
+    lazygit:lazygit kubectl:kubernetes-cli kubectx:kubectx asdf:asdf; do
+    # subshell so one unavailable package (e.g. lazygit on apt) warns instead of aborting
+    (ensure_pkg "${item%%:*}" "${item#*:}") || log "Skipped ${item%%:*}, install it manually"
+  done
+}
+
 install_all() {
+  install_prereqs
   install_zsh
   install_tmux
   install_nvim
   install_kitty
   install_lazygit
   install_asdf_tool_versions
+  install_tofuenv
   install_legacy_files
 }
 
@@ -164,12 +188,14 @@ Usage: ./install.sh <command>
 
 Commands:
   all       Install every supported component
+  prereq    Install required tools (git, zsh, tmux, neovim, fzf, ripgrep, fd, lazygit, kubectl, kubectx, asdf)
   zsh       Install zsh, oh-my-zsh, theme, plugins, and zsh config
   tmux      Install tmux plugin manager and tmux config
   nvim      Link Neovim config to ~/.config/nvim
   kitty     Link kitty config
   lazygit   Link lazygit config
   asdf      Link asdf .tool-versions
+  tofuenv   Install tofuenv (OpenTofu version manager)
   legacy    Link legacy .vimrc and .Xresources
   help      Show this usage manual
 
@@ -195,12 +221,14 @@ main() {
 
   case "$command" in
     all) install_all ;;
+    prereq) install_prereqs ;;
     zsh) install_zsh ;;
     tmux) install_tmux ;;
     nvim) install_nvim ;;
     kitty) install_kitty ;;
     lazygit) install_lazygit ;;
     asdf) install_asdf_tool_versions ;;
+    tofuenv) install_tofuenv ;;
     legacy) install_legacy_files ;;
     -h|--help|help) usage ;;
     *)
