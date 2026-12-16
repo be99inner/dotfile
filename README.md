@@ -72,8 +72,9 @@ rebuilds its completion cache.
 
 ## tmux
 
-The prefix is `C-a`. Press `C-a C-a` to send a literal `C-a` to a nested
-session. Plugins are listed in `tmux.conf` and managed by
+The prefix is `C-a` locally. Over SSH (`$SSH_CONNECTION` set) tmux keeps the
+default `C-b`, so a remote tmux nested in the local one gets its own prefix.
+Locally, `C-a C-a` sends a literal `C-a`. Plugins are listed in `tmux.conf` and managed by
 [tpm](https://github.com/tmux-plugins/tpm): `prefix + I` installs, `prefix + U`
 updates, and `prefix + alt + u` removes plugins that are no longer listed.
 
