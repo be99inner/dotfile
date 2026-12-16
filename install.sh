@@ -207,7 +207,6 @@ Examples:
   ./install.sh
   ./install.sh all
   ./install.sh nvim
-  NVIM_CONFIG_SOURCE=config/nvim_v2 ./install.sh nvim
 EOF
 }
 
