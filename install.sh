@@ -170,6 +170,11 @@ install_prereqs() {
   done
 }
 
+install_bin() {
+  log "Installing custom scripts"
+  link_path "$DOTFILES_DIR/bin" "$HOME/bin"
+}
+
 install_all() {
   install_prereqs
   install_zsh
@@ -178,6 +183,7 @@ install_all() {
   install_kitty
   install_lazygit
   install_asdf_tool_versions
+  install_bin
   install_tofuenv
   install_legacy_files
 }
@@ -195,6 +201,7 @@ Commands:
   kitty     Link kitty config
   lazygit   Link lazygit config
   asdf      Link asdf .tool-versions
+  bin       Link custom scripts to ~/bin
   tofuenv   Install tofuenv (OpenTofu version manager)
   legacy    Link legacy .vimrc and .Xresources
   help      Show this usage manual
@@ -227,6 +234,7 @@ main() {
     kitty) install_kitty ;;
     lazygit) install_lazygit ;;
     asdf) install_asdf_tool_versions ;;
+    bin) install_bin ;;
     tofuenv) install_tofuenv ;;
     legacy) install_legacy_files ;;
     -h|--help|help) usage ;;

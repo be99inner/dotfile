@@ -12,6 +12,7 @@ Personal dotfiles, stored in git and linked into `$HOME` by `install.sh`.
 | `config/kitty` | `~/.config/kitty` | kitty terminal |
 | `config/jesseduffield/lazygit` | `~/.config/jesseduffield/lazygit` | lazygit |
 | `tool-versions` | `~/.tool-versions` | asdf global versions |
+| `bin` | `~/bin` | Custom scripts. `zshrc` already puts `~/bin` on `PATH` |
 | `vimrc`, `Xresources` | `~/.vimrc`, `~/.Xresources` | Legacy |
 
 ## Prerequisites
@@ -50,6 +51,7 @@ cd ~/workspace/github.com/be99inner/dotfile
 | `kitty` | Links kitty config |
 | `lazygit` | Links lazygit config |
 | `asdf` | Links `~/.tool-versions` |
+| `bin` | Links `bin/` to `~/bin` |
 | `tofuenv` | Installs tofuenv (OpenTofu version manager) |
 | `legacy` | Links `.vimrc` and `.Xresources` |
 
